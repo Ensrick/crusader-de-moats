@@ -1,0 +1,20 @@
+{
+  "_comment": "Which vanilla frames are moat water, and which frames supply the target water look. Frame ids are base ids (the game adds light/animation offsets on top, SpriteMapping.setGenericBuildingTileGraphic). The moat list is a HYPOTHESIS until the diagnostic package confirms it in-game (docs/RESEARCH.md section 3).",
+  "moat": {
+    "group": "tile_sea8",
+    "frames": [[1, 13], [533, 536], [565, 568], [597, 600], [629, 632], [661, 661], [669, 676], [733, 736]],
+    "water_reference_frames": [533, 534, 535, 536]
+  },
+  "targets": {
+    "sea": {
+      "group": "tile_sea_new_01",
+      "frames": [[1, 42]],
+      "_why": "DE sea (gfx_layer file 0xA6 = GM_NEW_SEA, SE docs/grid-analysis/native-grids.md:26); frames 1-42 are the plain open-water base tiles."
+    },
+    "river": {
+      "group": "tile_sea8",
+      "frames": [[205, 208]],
+      "_why": "River (gfx_layer file 0x05 = GM_SEA, native-grids.md:29); 205-208 are the plain river-water base tiles, same colour as the flowing frames 1805-1864."
+    }
+  }
+}

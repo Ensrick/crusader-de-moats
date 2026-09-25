@@ -1,0 +1,16 @@
+{
+  "GUID": "CrusaderDEMoats_Diagnostic",
+  "Author": "ensrick",
+  "Name": "PLACEHOLDER - Moats diagnostic (test only, do not ship)",
+  "Description": "Test-only: tints every water tile frame by id block with a letter so moat frames can be identified in-game.",
+  "Version": "0.1.0",
+  "Dependencies": [
+    {
+      "GUID": "000shcdese",
+      "MinimumVersion": "2.8.0"
+    }
+  ],
+  "Manifest": 0,
+  "AssetMode": "Global",
+  "NetworkMode": 0
+}
