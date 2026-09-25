@@ -1,9 +1,9 @@
 {
-  "GUID": "CrusaderDEMoats_Sea",
+  "GUID": "CrusaderDEMoats",
   "Author": "ensrick",
   "Name": "PLACEHOLDER - user names this mod (Moats: sea look)",
   "Description": "Moat water uses the Definitive Edition sea water look. Install only one moat variant.",
-  "Version": "0.1.0",
+  "Version": "0.2.0",
   "Dependencies": [
     {
       "GUID": "000shcdese",

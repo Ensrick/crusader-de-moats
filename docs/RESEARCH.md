@@ -91,8 +91,8 @@ animation/foam frames; `tile_sea_shore` = shore transitions.
 - Loaded textures get `FilterMode.Point`, `Clamp` (`GameAtlasManagerAPI.cs:412-413`). Whether the vanilla
   atlas is also point-filtered is [unverified]; watch for a crispness difference at high zoom.
 - Collision rule: registry is keyed by GM name, last registration wins (`GameAtlasManagerAPI.cs:20,46`).
-  Two moat variants installed at once = whichever loads last wins for the whole group. `scripts/install.ps1`
-  archives the other variant folders so only one is ever present.
+  Sea and river therefore share one GUID/plugin folder (`CrusaderDEMoats`) so they cannot coexist; the
+  diagnostic has its own folder and `scripts/install.ps1` archives every moat folder before installing.
 - Sprites are created with `SpriteMeshType.FullRect` (`GameAtlasManagerAPI.cs:248-255`); tiles are drawn with
   alpha, so the transparent corners are harmless.
 

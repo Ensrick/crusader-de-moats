@@ -5,14 +5,15 @@ repainted to look like the map's natural water. Two optional installs, pick ONE:
 
 | Package | Plugin folder / GUID (placeholder) | Moat water becomes |
 |---|---|---|
-| `packages/sea` | `CrusaderDEMoats_Sea` | DE sea water (`tile_sea_new_01` 1-42) |
-| `packages/river` | `CrusaderDEMoats_River` | river water (`tile_sea8` 205-208) |
+| `packages/sea` | `CrusaderDEMoats` | DE sea water (`tile_sea_new_01` 1-42) |
+| `packages/river` | `CrusaderDEMoats` | river water (`tile_sea8` 205-208) |
 | `packages/diagnostic` | `CrusaderDEMoats_Diagnostic` | TEST ONLY: every water frame tinted + lettered |
 
-Both variants override the same atlas (`Override/Atlas/tile_sea8`); if both are installed, the one SE loads
-last wins. `scripts/install.ps1` always removes the other variants first.
+Sea and river share one GUID and plugin folder, so installing one replaces the other. The diagnostic has
+its own folder; `scripts/install.ps1` archives every moat folder before installing, so exactly one of the
+three is ever present.
 
-Status: prototype 0.1.0. The moat frame list is a hypothesis until the diagnostic run confirms it
+Status: prototype 0.2.0. The moat frame list is a hypothesis until the diagnostic run confirms it
 (`docs/RESEARCH.md` section 3). Minimap colours are not changed (native radar).
 
 ## Build
@@ -47,8 +48,29 @@ Check `BepInEx\LogOutput.log` for `Applied [tile_sea8]: 42 frames sliced` (diagn
 8. **Minimap**: note the moat colour (expected unchanged, vanilla).
 9. **Map editor**: place moat/river/sea with the editor tools, same checks.
 
-### Diagnostic run (do this first if in doubt)
-Install `diagnostic`, load a map with sea, a river and a moat, screenshot each and report the letters seen:
+### Diagnostic run (do this FIRST)
+Goal: find out which tile frames the game really uses for moats, so the sea/river packages repaint the right
+ones. Every water tile is tinted a loud colour and carries a letter; the letters identify the frame block.
+
+1. Install: `pwsh scripts\install.ps1 -Variant diagnostic` (game closed).
+2. Confirm it loaded: `BepInEx\LogOutput.log` contains these three lines (the rest of each line may vary):
+   - `Applied [tile_sea8]: 1159 frames sliced`
+   - `Applied [tile_sea_new_01]: 937 frames sliced`
+   - `Applied [tile_sea_shore]: 816 frames sliced`
+3. Load a map (or the map editor) that has sea and a river. Dig a moat and let it flood:
+   - a straight moat inland, well away from other water
+   - a moat dug so it touches the sea
+   - a moat dug so it touches a river (if the map has one)
+4. For each of these, report or screenshot the letters you see:
+   - moat interior tiles
+   - moat edge (bank) tiles
+   - river tiles
+   - sea tiles
+   - the tiles where the moat joins the sea/river
+5. Uninstall afterwards (`pwsh scripts\install.ps1 -Uninstall`) or install a real variant; the diagnostic
+   makes all water look garish.
+
+Letter table:
 
 | Letter | Frames | | Letter | Frames |
 |---|---|---|---|---|
