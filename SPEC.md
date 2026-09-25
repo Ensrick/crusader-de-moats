@@ -22,3 +22,8 @@ Each is its own package; installing both at once must not be possible or must be
 - Prefer a pure asset mod (SHCDE-SE asset overrides, no DLL) if it can deliver the quality bar.
 - SHCDE-SE 2.8.0+. Separate repo, separate Nexus/Workshop pages when released.
 - User tests in-game before any release.
+
+## Settings (user decision 2026-09-25)
+No Tomlyn / TOML. The mod is asset-only today (no DLL, variant = which package is installed). If it ever
+gains a DLL (moat-detection hook, animation, a single install with a sea/river switch), its settings use a
+BepInEx ConfigFile (.cfg) in BepInEx\config\<GUID>\, not TOML.
