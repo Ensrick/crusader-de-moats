@@ -5,3 +5,4 @@ obj/
 dist/
 # Generated from game textures by scripts/build.ps1 (derived art, rebuilt locally; not committed)
 packages/*/Override/
+__pycache__/
