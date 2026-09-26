@@ -27,3 +27,12 @@ Each is its own package; installing both at once must not be possible or must be
 No Tomlyn / TOML. The mod is asset-only today (no DLL, variant = which package is installed). If it ever
 gains a DLL (moat-detection hook, animation, a single install with a sea/river switch), its settings use a
 BepInEx ConfigFile (.cfg) in BepInEx\config\<GUID>\, not TOML.
+
+## Release constraint: no Firefly pixels in any public package (2026-09-26)
+Firefly Studios refused asset use in writing on 2026-09-24 (helpshift ticket #47882: "At this current time
+we are not permitting anyone outside of Firefly Studios to use our assets."). The sea / river packages are
+derived from Firefly's water textures, so they must NOT be published as texture files. Public release route:
+ship only our code + recipe; the mod builds the moat textures on the player's machine from their own
+installed game files at first launch (same method as scripts/build.ps1). That needs a small DLL; variant
+choice (sea / river) then becomes a BepInEx .cfg setting instead of two separate installs. Local testing
+with locally generated packages is unaffected.
